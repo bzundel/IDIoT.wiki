@@ -1,7 +1,11 @@
 The bug described in the following is worthy to be documented and must be researched further. An exact cause for the bug is yet to be determinined, but it can be replicated somewhat reliably by generating and immediately building and flashing with:
 `just clean test && make -C out/PATH/TO/NODE`
 
-Randomly values looking like `INT_MIN` and `INT_MAX` are returned by the sensor, and sometimes zeroes. In cause of extreme end of values, it results in a LoadProhibited exception, which tells that there is some operation occuring on an invalid memory address [1]. Rebooting the ESP-32 solves the issue (most of the time?).
+Randomly values looking like `INT_MIN` and `INT_MAX` are returned by the sensor, and sometimes zeroes. In cause of extreme end of values, it results in a `LoadProhibited` exception, which tells that there is some operation occuring on an invalid memory address [1]. Rebooting the ESP-
+32 solves the issue (most of the time?).
+
+# Update
+A more extensive test of letting the sensor read for ~30 minutes (at 1 read/3 seconds = 600 requests) shows that only the issue of reading zeroes (11.17% of all reads) apprears during normal execution. This might actually be some issue with the sensor; will replace and test again. The `LoadProhibited` exception must therefore be some issue in the flashing/bootstrapping process?
 
 # Example
 ```
